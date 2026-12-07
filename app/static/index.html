@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emotion Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>How does this face feel?</h1>
+      <p>Add a photo of one face. The model reads the expression and ranks the emotions it sees.</p>
+    </header>
+
+    <section class="stage" id="stage">
+      <div class="frame" id="frame">
+        <img id="preview" alt="Selected photo" hidden>
+        <video id="video" autoplay playsinline muted hidden></video>
+        <label class="drop" id="drop" for="file">
+          <span>Drop a photo here, or <u>browse</u></span>
+          <small>JPG, PNG or WebP, up to 5 MB</small>
+        </label>
+      </div>
+      <input type="file" id="file" accept="image/*" hidden>
+
+      <div class="actions">
+        <button id="cameraBtn" type="button" class="ghost">Use camera</button>
+        <button id="captureBtn" type="button" hidden>Capture photo</button>
+        <button id="resetBtn" type="button" class="ghost" hidden>Start over</button>
+      </div>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <section id="result" hidden>
+      <p class="label">Most likely</p>
+      <h2 id="topEmotion"></h2>
+      <p id="topScore" class="muted"></p>
+      <ul id="bars"></ul>
+    </section>
+  </main>
+  <canvas id="canvas" hidden></canvas>
+  <script src="/static/script.js"></script>
+</body>
+</html>
